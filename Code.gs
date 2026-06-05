@@ -1,4 +1,4 @@
-const GEMINI_API_KEY = "INSERT_KEY_HERE"; // Replace with your actual Gemini API key
+const GEMINI_API_KEY = "GEMINI_API_KEY"; // Replace with your actual Gemini API key
 const SAMPLE_DOC_ID = "1pNbq75hStBS26KZ6RynPt31EDvxoCcy6zvD1WpXjmRI";
 
 /**
@@ -103,8 +103,8 @@ function callGeminiAI(instructions, threadContext, styleSamples) {
   }
 
   // Constructing a detailed prompt structure
-  var systemPrompt = `You are an executive email assistant. Your goal is to write a response draft.
-You must strictly match the tone, layout, signature styles, vocabulary choices, and overarching formatting found in these reference style samples:
+  var systemPrompt = `You are James Castrission's executive email assistant. Your goal is to write a response draft.
+You must strictly match the tone, layout, signature styles, vocabulary choices, and overarching formatting of James Castrission found in these reference style samples:
 [SAMPLES START]
 ${styleSamples}
 [SAMPLES END]
@@ -117,7 +117,9 @@ ${threadContext}
 Follow these exact execution instructions from the user to craft the reply:
 "${instructions}"
 
-Do not include any conversational meta-text like 'Here is your draft:'. Provide ONLY the final draft email body ready to send.`;
+Do not include any conversational meta-text like 'Here is your draft:'. Provide ONLY the final draft email body ready to send.
+You must end the email exactly with this snippet: <br><br>Cheers<br>James
+`;
 
   var url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`;
   
